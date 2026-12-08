@@ -13,17 +13,32 @@ class CheckoutPage:
 
     def enter_customer_information(self, first_name, last_name, postal_code):
         LOGGER.info("Entering checkout customer information")
-        self.driver.find_element(By.ID, "first-name").send_keys(first_name)
-        self.driver.find_element(By.ID, "last-name").send_keys(last_name)
-        self.driver.find_element(By.ID, "postal-code").send_keys(postal_code)
+        first_name_input = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "first-name"))
+        )
+        first_name_input.send_keys(first_name)
+        last_name_input = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "last-name"))
+        )
+        last_name_input.send_keys(last_name)
+        postal_code_input = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "postal-code"))
+        )
+        postal_code_input.send_keys(postal_code)
 
     def continue_to_overview(self):
-        self.driver.find_element(By.ID, "continue").click()
+        continue_button = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "continue"))
+        )
+        continue_button.click()
         WebDriverWait(self.driver, 10).until(EC.url_contains("/checkout-step-two.html"))
 
     def finish_order(self):
         LOGGER.info("Confirming checkout order")
-        self.driver.find_element(By.ID, "finish").click()
+        finish_button = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "finish"))
+        )
+        finish_button.click()
         WebDriverWait(self.driver, 10).until(
             EC.visibility_of_element_located((By.CLASS_NAME, "complete-header"))
         )
