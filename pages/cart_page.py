@@ -34,5 +34,8 @@ class CartPage:
 
     def start_checkout(self):
         LOGGER.info("Starting checkout")
-        self.driver.find_element(By.ID, "checkout").click()
+        checkout_button = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "checkout"))
+        )
+        checkout_button.click()
         WebDriverWait(self.driver, 10).until(EC.url_contains("/checkout-step-one.html"))
