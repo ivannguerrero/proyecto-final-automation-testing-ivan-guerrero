@@ -1,0 +1,22 @@
+[
+  {
+    "name": "valid_credentials",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expected": "success"
+  },
+  {
+    "name": "invalid_username",
+    "username": "invalid_user",
+    "password": "secret_sauce",
+    "expected": "failure",
+    "expected_error": "Epic sadface: Username and password do not match any user in this service"
+  },
+  {
+    "name": "invalid_password",
+    "username": "standard_user",
+    "password": "invalid_password",
+    "expected": "failure",
+    "expected_error": "Epic sadface: Username and password do not match any user in this service"
+  }
+]

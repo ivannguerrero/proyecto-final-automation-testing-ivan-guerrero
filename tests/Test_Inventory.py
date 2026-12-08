@@ -1,28 +1,16 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import time
+from pages.cart_page import CartPage
+from pages.inventory_page import InventoryPage
 
-def test_login_exitoso():
-    driver = webdriver.Chrome()
 
-    # Abrir la página de inicio de sesión
-    driver.get("https://saucedemo.com/")
+def test_inventory_displays_products(logged_in_driver):
+    inventory_page = InventoryPage(logged_in_driver)
 
-    #Ingresar las credenciales de inicio de sesión y guardar variables
-    usuario = driver.find_element(By.ID, "user-name")
-    password = driver.find_element(By.ID, "password")
-    boton_login = driver.find_element(By.ID, "login-button")
+    assert inventory_page.product_count == 6
 
-    #Completar los campos de usuario y contraseña
-    usuario.send_keys("standard_user")
-    password.send_keys("secret_sauce")
 
-    #Hacer clic en el botón de inicio de sesión
-    boton_login.click()
+def test_add_product_to_cart(logged_in_driver):
+    inventory_page = InventoryPage(logged_in_driver)
+    inventory_page.add_product("sauce-labs-backpack")
+    inventory_page.open_cart()
 
-    #Validar URL después del login
-    assert driver.current_url == "https://www.saucedemo.com/inventory.html"
-
-    #Esperar y cerrar navegador
-    time.sleep(2)
-    driver.quit()
+    assert "Sauce Labs Backpack" in CartPage(logged_in_driver).item_names
