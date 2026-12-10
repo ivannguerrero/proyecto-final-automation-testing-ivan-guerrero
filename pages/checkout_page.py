@@ -32,6 +32,12 @@ class CheckoutPage:
         )
         continue_button.click()
         WebDriverWait(self.driver, 10).until(EC.url_contains("/checkout-step-two.html"))
+        WebDriverWait(self.driver, 10).until(
+            lambda driver: driver.execute_script("return document.readyState") == "complete"
+        )
+        WebDriverWait(self.driver, 10).until(
+            EC.visibility_of_element_located((By.CLASS_NAME, "summary_info"))
+        )
 
     def finish_order(self):
         LOGGER.info("Confirming checkout order")
