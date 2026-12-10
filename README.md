@@ -19,7 +19,8 @@ tests/
   conftest.py           Fixtures de WebDriver y captura ante fallos
   Test_Login.py         Escenarios de login
   Test_Inventory.py     Inventario y carrito
-  Test_Cart.py          Carrito y checkout
+  Test_Cart.py          Escenarios del carrito
+  Test_Checkout.py      Flujo de checkout
   Test_API.py           Pruebas HTTP GET, POST y DELETE
 pytest.ini              Configuración, reporte HTML y logging
 requirements.txt        Dependencias del proyecto
@@ -56,7 +57,7 @@ pytest
 Ejecutar solamente UI o API:
 
 ```bash
-pytest tests/Test_Login.py tests/Test_Inventory.py tests/Test_Cart.py
+pytest tests/Test_Login.py tests/Test_Inventory.py tests/Test_Cart.py tests/Test_Checkout.py
 pytest tests/Test_API.py
 ```
 
@@ -79,7 +80,7 @@ El reporte y los logs también se generan cuando la suite termina con pruebas fa
 
 - Login válido y credenciales inválidas, parametrizados desde JSON.
 - Verificación del catálogo, alta y eliminación de un producto del carrito.
-- Flujo completo de checkout.
+- Flujo completo de checkout, incluido el mensaje de confirmación.
 - Lectura de un recurso, creación de un recurso y borrado en JSONPlaceholder, además de validación de un recurso inexistente.
 
 ## Integración continua
